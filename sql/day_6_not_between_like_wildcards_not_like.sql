@@ -305,3 +305,12 @@ WHERE
   first_name NOT LIKE 'S%'
 AND
   department_id = 90;
+
+SELECT
+  first_name AS "Employee Name"
+FROM
+  employees
+WHERE
+  first_name LIKE '%a%'
+AND
+  first_name NOT LIKE 'S%';
