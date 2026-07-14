@@ -54,3 +54,15 @@ SELECT
   COUNT(*) - COUNT(commission_pct) "Employees without Commission"
 FROM
   employees;
+
+SELECT
+  COUNT(*) 
+FROM
+  (
+  SELECT
+    department_id
+  FROM
+    employees
+  GROUP BY
+    department_id
+  );
