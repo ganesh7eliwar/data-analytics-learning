@@ -245,3 +245,130 @@ FROM
   employees
 WHERE
   INSTR(last_name, 'o') > 0;
+
+-- Level 3 — Combine SUBSTR() + INSTR()
+-- Display:
+-- first_name
+-- First character
+-- Length of the first name
+-- Sort by the first character.
+
+SELECT
+  first_name,
+  SUBSTR(first_name, 1, 1) AS first_character,
+  LENGTH(first_name) AS length_of_firstname
+FROM
+  employees
+ORDER BY
+  first_character;
+
+-- Display employees whose first character is the same as the last character.
+-- Hint:
+-- Think about combining:
+-- SUBSTR()
+-- LENGTH()
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  LOWER(SUBSTR(first_name, 1, 1)) = SUBSTR(first_name, -1, 1);
+
+-- Display employees whose email starts with S.
+-- Do not use LIKE.
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  SUBSTR(email, 1, 1) = 'S';
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  INSTR(email, 'S') = 1;
+
+-- Display:
+-- job_id
+-- Characters before the underscore
+
+SELECT
+  job_id,
+  SUBSTR(job_id, 1, INSTR(job_id, '_') -1) AS "Character Before _"
+FROM
+  employees;
+
+-- Display:
+-- job_id
+-- Characters after the underscore
+
+SELECT
+  job_id,
+  SUBSTR(job_id, INSTR(job_id, '_') +1) AS "Character After _"
+FROM
+  employees;
+
+-- Level 4 — Interview Style
+-- Find employees whose first name ends with "n".
+-- Restriction:
+-- No LIKE.
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  SUBSTR(first_name, -1) = 'n';
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  SUBSTR(first_name, LENGTH(first_name), 1) = 'n';
+
+-- Find employees whose email starts with the same letter as their first name.
+-- Think carefully.
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  SUBSTR(email, 1, 1) = SUBSTR(first_name, 1, 1);
+
+-- Display:
+-- Full name
+-- First three letters of first name
+-- Position of 'a' in first name
+
+SELECT
+  first_name || ' ' || last_name AS "Full Name",
+  SUBSTR(first_name, 1, 3) AS "First 3 Characters",
+  INSTR(first_name, 'a') AS "Position Of a"
+FROM
+  employees;
+
+-- Display employees whose second character of the first name is 'e'.
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  SUBSTR(first_name, 2, 1) = 'e';
+
+-- Without using LIKE, find employees whose first name starts with S and ends with n.
+
+SELECT
+  *
+FROM
+  employees
+WHERE
+  SUBSTR(first_name, 1, 1) = 'S'
+  AND
+  SUBSTR(first_name, -1) = 'n';
