@@ -1,4 +1,5 @@
 -- Single-Row Character Functions
+-- Topics - UPPER(), LOWER() and INITCAP() 
 
 -- HR Schema Practice
 -- Q1 Display: Employee ID, First Name, UPPER(first_name)
