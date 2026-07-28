@@ -14,8 +14,8 @@ if age >= 18:
 # 2. Ask for: Monthly Income, Credit Score
 # Rules: Income ≥ ₹40,000 Then check credit score. Credit Score ≥ 750 Print: Loan Approved
 
-montly_income = int(input('Enter Your Montly Income: '))
-if montly_income >= 40000:
+monthly_income = int(input('Enter Your Monthly Income: '))
+if monthly_income >= 40000:
     credit_score = int(input('Enter Your Credit Score: '))
     if credit_score >= 750:
         print('Loan Approved')
@@ -25,8 +25,8 @@ if montly_income >= 40000:
 
 student_percentage = float(input('Enter Your Percentage: '))
 if student_percentage >= 75:
-    attendace = int(input('Enter Your Addendance: '))
-    if attendace >= 80:
+    attendance = int(input('Enter Your Attendance: '))
+    if attendance >= 80:
         print('Eligible for Scholarship!')
 
 # Intermediate
@@ -35,7 +35,7 @@ if student_percentage >= 75:
 
 monthly_salary = int(input('Enter Your Monthly Salary: '))
 if monthly_salary >= 70000:
-    total_experience = int(input('How many years of exerience do you have?: '))
+    total_experience = int(input('How many years of experience do you have?: '))
     if total_experience >= 5:
         print('Eligible for Promotion!')
 
