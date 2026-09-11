@@ -312,7 +312,7 @@ FROM
 WHERE
   department_id IN (
     SELECT
-      location_id
+      department_id
     FROM
       departments
     WHERE
@@ -418,3 +418,89 @@ WHERE
 -- Q7 🔥 Find employees whose department is located in a city where at least one department exists in the departments table.
 -- Use IN and a subquery.
 
+-- SELECT
+--   employee_id,
+--   first_name,
+--   salary,
+--   department_id
+-- FROM
+--   employees
+-- WHERE
+--   department_id IN (
+--     SELECT
+--       department_id
+--     FROM
+--       departments
+--     WHERE
+--       location_id IS NOT NULL
+--   );
+
+SELECT
+    e.employee_id,
+    e.first_name,
+    e.salary,
+    e.department_id
+FROM
+  employees e
+WHERE
+  e.department_id IN (
+    SELECT
+      d.department_id
+    FROM
+      departments d
+    WHERE
+      d.location_id IN (
+        SELECT
+          l.location_id
+        FROM
+          locations l
+    )
+);
+
+-- Q8 🔥 Find employees whose salary is greater than ALL salaries of employees working in department 50.
+
+SELECT
+  employee_id,
+  first_name,
+  salary,
+  department_id
+FROM
+  employees
+WHERE
+  salary > ALL (
+    SELECT
+      salary
+    FROM
+      employees
+    WHERE
+      department_id = 50
+  );
+
+-- Q9 — Final Challenge
+-- Find employees whose salary is greater than ANY salary of employees in department 60 AND less than ALL salaries of employees in department 90.
+
+SELECT
+  employee_id,
+  first_name,
+  salary,
+  department_id
+FROM
+  employees
+WHERE
+  salary > ANY (
+    SELECT
+      salary
+    FROM
+      employees
+    WHERE
+      department_id = 60
+  )
+AND
+  salary < ALL (
+    SELECT
+      salary
+    FROM
+      employees
+    WHERE
+      department_id = 90
+  );
