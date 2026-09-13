@@ -1,4 +1,4 @@
--- SQL Window Functions
+-- Aggregate Window Functions
 
 -- Q1. Display every employee along with the average salary of the company.
 -- Return: employee_id, first_name, salary, company_avg_salary
