@@ -159,3 +159,94 @@ SELECT
   ) AS days_since_previous_hire
 FROM
   employees;
+
+-- LEAD()
+
+-- Q1 Display every employee with: employee_id, first_name, salary, salary of the next employee according to employee_id
+-- Return: employee_id, first_name, salary, next_salary
+
+SELECT
+  employee_id,
+  first_name,
+  salary,
+  LEAD(salary) OVER (
+    ORDER BY employee_id
+  ) AS next_salary
+FROM
+  employees;
+
+-- Q2 Display every employee with: employee_id, first_name, hire_date, hire date of the next employee hired
+-- Order the sequence by hire_date.
+-- Return: employee_id, first_name, hire_date, next_hire_date
+
+SELECT
+  employee_id,
+  first_name,
+  hire_date,
+  LEAD(hire_date) OVER (
+    ORDER BY hire_date
+  ) AS next_hire_date
+FROM
+  employees;
+
+-- Q3 Display every employee with: employee_id, first_name, salary, next_salary, difference between the current salary and next salary
+-- Calculate: salary_difference = salary - next_salary
+
+SELECT
+  employee_id,
+  first_name,
+  salary,
+  next_salary,
+  salary - next_salary AS salary_difference
+FROM
+  (
+    SELECT
+      employee_id,
+      first_name,
+      salary,
+      LEAD(salary) OVER (
+        ORDER BY employee_id
+      ) AS next_salary
+    FROM
+      employees
+);
+
+-- Q4. Within each department, display employees ordered by salary from lowest to highest, along with the salary of the next employee in that department.
+-- Return: employee_id, first_name, department_id, salary, next_department_salary
+
+SELECT
+  employee_id,
+  first_name,
+  department_id,
+  salary,
+  LEAD(salary) OVER (
+    PARTITION BY department_id
+    ORDER BY salary ASC
+  ) next_department_salary
+FROM
+  employees;
+
+-- Q5 🔥 Within each department, calculate the difference between the current employee's salary and the next employee's salary, when employees are ordered by salary from lowest to highest.
+-- Return: employee_id, first_name, department_id, salary, next_salary, salary_difference
+
+SELECT
+  employee_id,
+  first_name,
+  department_id,
+  salary,
+  next_salary,
+  salary - next_salary AS salary_difference
+FROM
+  (
+    SELECT
+      employee_id,
+      first_name,
+      department_id,
+      salary,
+      LEAD(salary) OVER (
+        PARTITION BY department_id
+        ORDER BY salary
+      ) AS next_salary
+    FROM
+      employees
+);
