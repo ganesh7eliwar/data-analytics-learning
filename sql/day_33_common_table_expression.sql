@@ -92,8 +92,8 @@ SELECT
   e.employee_id,
   e.first_name,
   e.department_id,
-  e.salary,
-  d.avg_salary
+  e.salary
+  -- d.avg_salary
 FROM
   employees e
 JOIN
@@ -879,3 +879,263 @@ SELECT
   END AS salary_status
 FROM
   employee_salary_analysis;
+
+-- Q14 — CTE + RANK() + Ties 🔥
+
+-- Now we're going to combine CTEs with another window function you've already mastered.
+-- Find all employees who have the highest salary in their department.
+
+-- The word "all" is important.
+-- If two employees in the same department both earn 10,000, both must appear in the result.
+-- Return: employee_id, first_name, department_id, salary
+
+-- Requirements
+-- Create a CTE named ranked_employees.
+-- Inside the CTE:
+-- RANK() OVER (
+--     PARTITION BY department_id
+--     ORDER BY salary DESC
+-- )
+-- as:
+-- salary_rank
+
+-- Then the outer query should return only:
+-- salary_rank = 1
+-- Important
+-- Use RANK(), not ROW_NUMBER().
+-- Why?
+-- Because:
+-- ROW_NUMBER()
+-- 10,000 → 1
+-- 10,000 → 2
+-- but:
+-- RANK()
+-- 10,000 → 1
+-- 10,000 → 1
+
+-- We want both employees if they're tied for the highest salary.
+-- Write the complete query.
+
+WITH ranked_employees AS (
+  SELECT
+    employee_id,
+    first_name,
+    department_id,
+    salary,
+    RANK() OVER (
+      PARTITION BY department_id
+      ORDER BY salary DESC
+    ) AS salary_rank
+  FROM
+    employees
+)
+SELECT
+  employee_id,
+  first_name,
+  department_id,
+  salary,
+  salary_rank
+FROM
+  ranked_employees
+WHERE
+  salary_rank = 1;
+
+-- Q15 — CTE + LAG() 🔥
+
+-- Let's now combine CTEs with another window function you've already mastered: LAG().
+-- Using employees: For each employee, show their salary and the salary of the previous employee when ordered by employee_id.
+
+-- Return: employee_id, first_name, salary, previous_salary, salary_difference
+-- Where: salary_difference = salary - previous_salary
+
+-- Requirements
+-- Create a CTE named: employee_salary_history
+
+-- Inside it:
+-- - Select employee_id
+-- - Select first_name
+-- - Select salary
+-- - Use LAG(salary) ordered by employee_id
+-- - Alias it as previous_salary
+
+-- Then, in the outer query, calculate:
+-- salary - previous_salary
+-- as: salary_difference
+
+-- Important
+-- Do not calculate the salary difference inside the same CTE.
+
+-- We're specifically testing the pattern:
+-- CTE
+--  ↓
+-- LAG()
+--  ↓
+-- outer query
+--  ↓
+-- calculation using LAG result
+-- Write the complete query.
+
+WITH employee_salary_history AS (
+  SELECT
+    employee_id,
+    first_name,
+    salary,
+    LAG(salary) OVER (
+      ORDER BY employee_id
+    ) AS previous_salary
+  FROM
+    employees
+)
+SELECT
+  employee_id,
+  first_name,
+  salary,
+  previous_salary,
+  salary - previous_salary AS salary_difference
+FROM
+  employee_salary_history;
+
+-- Q16 — CTE + LEAD() + Future Comparison
+
+-- Let's now mirror the previous problem using LEAD().
+-- Using employees: For each employee, show their salary and the salary of the next employee when ordered by employee_id.
+
+-- Return: employee_id, first_name, salary, next_salary, salary_difference
+-- Where: salary_difference = next_salary - salary
+
+-- Requirements
+-- Create a CTE named: employee_salary_future
+-- Inside the CTE:
+-- - Select employee_id
+-- - Select first_name
+-- - Select salary
+-- - Use LEAD(salary) ordered by employee_id
+-- - Alias it as next_salary
+
+-- Then, in the outer query, calculate: next_salary - salary
+-- as: salary_difference
+
+-- Again, do not calculate the difference inside the CTE.
+
+WITH employee_salary_future AS (
+  SELECT
+    employee_id,
+    first_name,
+    salary,
+    LEAD(salary) OVER(
+      ORDER BY employee_id
+    ) AS next_salary
+  FROM
+    employees
+)
+SELECT
+  employee_id,
+  first_name,
+  salary,
+  next_salary,
+  next_salary - salary AS salary_difference
+FROM
+  employee_salary_future;
+
+-- Q17 — CTE + Top-N + Department Filter 🔥
+
+-- Let's do one more important analytical pattern before we move toward more advanced CTE concepts.
+-- Find the top 2 highest-paid employees in each department, but only for departments that have at least 5 employees.
+
+-- Return: employee_id, first_name, department_id, salary, rn
+
+-- Requirements
+-- Use two CTEs.
+-- CTE 1 — dept_count
+-- Calculate the number of employees in each department:
+-- department_id
+-- employee_count
+
+-- CTE 2 — ranked_employees
+-- Use only departments from dept_count where:
+-- employee_count >= 5
+
+-- Then rank employees within those departments using:
+-- ROW_NUMBER() OVER (
+--     PARTITION BY department_id
+--     ORDER BY salary DESC
+-- )
+-- as rn.
+
+-- Final query
+-- Return only:
+-- rn <= 2
+-- Logical pipeline
+-- employees
+--      ↓
+-- dept_count
+--      ↓
+-- filter departments >= 5 employees
+--      ↓
+-- rank employees within those departments
+--      ↓
+-- rn <= 2
+
+-- This question is intentionally combining several things you've already learned:
+-- CTEs + GROUP BY + JOIN + ROW_NUMBER + filtering
+-- Write the complete query.
+
+WITH dept_count AS (
+  SELECT
+    department_id,
+    COUNT(*) AS employee_count
+  FROM
+    employees
+  GROUP BY
+    department_id
+), ranked_employees AS (
+  SELECT
+    e.employee_id,
+    e.first_name,
+    e.department_id,
+    e.salary,
+    -- dc.employee_count,
+    ROW_NUMBER() OVER (
+      PARTITION BY e.department_Id
+      ORDER BY e.salary DESC
+    ) AS rn
+  FROM
+    employees e
+  JOIN
+    dept_count dc
+  ON
+    e.department_Id = dc.department_id
+  WHERE
+    dc.employee_count >= 5
+)
+SELECT
+  employee_id,
+  first_name,
+  department_id,
+  salary,
+  rn
+  -- employee_count
+FROM
+  ranked_employees
+WHERE
+  rn <= 2;
+
+-- Find employees whose salary is greater than the average salary of their own department.
+-- First write the solution using a subquery.
+
+SELECT
+    e.employee_id,
+    e.first_name,
+    e.department_id,
+    e.salary
+FROM
+  employees e
+WHERE
+  e.salary > (
+    SELECT
+      AVG(e2.salary)
+    FROM
+      employees e2
+    WHERE
+      e2.department_id = e.department_id
+  );
