@@ -37,25 +37,25 @@ customer = {
 # 2. Department
 # 3. Salary
 
-# employee = {
-#   "Name": 'Raj',
-#   "Age": 30,
-#   "Department": 'IT',
-#   "Salary": 75000
-# }
+employee = {
+  "Name": 'Raj',
+  "Age": 30,
+  "Department": 'IT',
+  "Salary": 75000
+}
 
-# print( employee["Name"])
-# print(employee["Department"])
-# print(employee["Salary"])
+print( employee["Name"])
+print(employee["Department"])
+print(employee["Salary"])
 
 # Q2 — Update
 # Given:
 
-# employee = {
-#   "name": "Raj",
-#   "department": "IT",
-#   "salary": 75000
-# }
+employee = {
+  "name": "Raj",
+  "department": "IT",
+  "salary": 75000
+}
 
 # Update:
 # salary → 85000
@@ -65,36 +65,36 @@ customer = {
 
 # Print the final dictionary.
 
-# employee["salary"] = 85000
-# employee["city"] = 'Mumbai'
+employee["salary"] = 85000
+employee["city"] = 'Mumbai'
 
-# print(employee)
+print(employee)
 
 # Q3 — Add and delete
 # Given:
 
-# employee = {
-#   "name": "Priya",
-#   "department": "Finance",
-#   "salary": 90000
-# }
+employee = {
+  "name": "Priya",
+  "department": "Finance",
+  "salary": 90000
+}
 
 # 1. Add "experience": 5
 # 2. Delete "department"
 # 3. Print the final dictionary.
 
-# del employee["department"]
-# employee["experience"] = 5
+del employee["department"]
+employee["experience"] = 5
 
-# print(employee)
+print(employee)
 
 # Q4 — get()
 # Given:
 
-# employee = {
-#   "name": "Amit",
-#   "salary": 70000
-# }
+employee = {
+  "name": "Amit",
+  "salary": 70000
+}
 
 # Retrieve:
 # department
@@ -103,16 +103,16 @@ customer = {
 # If it doesn't exist, return:
 # "Not Assigned"
 
-# print(employee.get("Department", "Not Assigned"))
+print(employee.get("Department", "Not Assigned"))
 
 # Q5 — pop()
 # Given:
 
-# employee = {
-#   "name": "Neha",
-#   "department": "HR",
-#   "salary": 65000
-# }
+employee = {
+  "name": "Neha",
+  "department": "HR",
+  "salary": 65000
+}
 
 # Use pop() to remove "salary".
 # Store the removed salary in:removed_salary
@@ -121,27 +121,27 @@ customer = {
 # 1. removed_salary
 # 2. Remaining dictionary
 
-# removed_salary = employee.pop("salary")
+removed_salary = employee.pop("salary")
 
-# print(removed_salary)
-# print(employee)
+print(removed_salary)
+print(employee)
 
 # Q6 — Membership
 # Given:
 
-# employee = {
-#   "name": "Raj",
-#   "department": "IT",
-#   "salary": 75000
-# }
+employee = {
+  "name": "Raj",
+  "department": "IT",
+  "salary": 75000
+}
 
 # Check whether:
 # 1. "salary" is a key
 # 2. "city" is a key
 # Use in.
 
-# print("salary" in employee)
-# print("city" in employee)
+print("salary" in employee)
+print("city" in employee)
 
 # 🧠 Intermediate Challenge — Employee Record
 # Create this dictionary:
@@ -180,7 +180,6 @@ print('email' in employee)
 print(employee.get('email', 'Not Provided'))
 print(employee)
 
-print(employee['city'])
 
 # 🎯 Interview-Style Problem
 # Consider:
@@ -200,13 +199,21 @@ print(employee['city'])
 # 2. What happens here?
 # employee["city"]
 
+# Output: It will return a keyerror.
+
 # 3. What does this return?
 # employee.get("city")
 
+# Output: It will return none in the result set
+
 # 4. What does this return?
 # employee.get("city", "Unknown")
+
+# Output: it will return Unknown in the result set
 
 # 5. What's the difference between:
 # employee["city"]
 # and:
 # employee.get("city")
+
+# Output : The first expression will return keyerror and the second expression will return a none in the result set.
