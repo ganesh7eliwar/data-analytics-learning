@@ -1,6 +1,5 @@
 # Pandas Fundamentals: Series & DataFrames
-import pandas as pd
-import numpy as np
+import pandas, numpy as pd, np
 
 # What is Pandas?
 # Pandas is a Python library designed primarily for working with structured/tabular data.
