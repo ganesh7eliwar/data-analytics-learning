@@ -387,7 +387,7 @@ df = pd.DataFrame({
 df['salary_lakhs'] = df['salary'] / 100000
 
 # 2. monthly_salary = salary / 12
-df['monthly_salary'] = round(df['salary'] / 12, 2)
+df['monthly_salary'] = (df['salary'] / 12).round(2)
 
 # 3. annual_bonus = 10% of salary
 df['annual_bonus'] = df['salary'] * .10
@@ -464,8 +464,9 @@ df['department_lower'] = df['department'].str.lower()
 
 # Think carefully about how you would preserve the old salary if you needed to calculate the difference.
 
+df['old_salary'] = df['salary']
 df['salary'] = df['salary'] * 1.05
-difference = df['salary'] - df['salary_lakhs'] * 100000
+df['salary_difference'] = df['salary'] - df['old_salary']
 
 # Q7 — Rename columns
 # Rename:
@@ -484,10 +485,8 @@ df = df.rename(
 # Q8 — Delete columns
 # Delete:
 # salary_level
-
 # and:
 # department_lower
-
 # Use drop().
 
 df = df.drop(columns=['salary_level', 'department_lower'])
@@ -510,11 +509,13 @@ df = df.drop(columns=['salary_level', 'department_lower'])
 
 df = df.rename(
   columns={
-    'employee_name': 'employee',
-    'annual_salary': 'salary',
-    'experience_years': 'experience'
+    'old_salary': 'salary',
+    'experience_years': 'experience',
+    'employee_name': 'employee'
   }
 )
+
+df['salary_lakhs'] = df['salary'] / 100000
 
 df['salary_level'] = np.where(
   df['salary'] >= 80000,
@@ -522,8 +523,10 @@ df['salary_level'] = np.where(
   'Standard'
 )
 
-df = df[['employee', 'department', 'salary', 'experience', 'salary_lakhs', 'salary_level']]
-print(df)
+final_df = df.loc[
+  df['experience'] >= 3,
+  ['employee', 'department', 'salary',
+  'experience', 'salary_lakhs', 'salary_level']
+]
 
-filtered_exp = df[df['experience'] >= 3]
-print(filtered_exp)
+print(final_df)
