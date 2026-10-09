@@ -1,5 +1,6 @@
 # Pandas Fundamentals: Series & DataFrames
-import pandas, numpy as pd, np
+import numpy as np
+import pandas as pd
 
 # What is Pandas?
 # Pandas is a Python library designed primarily for working with structured/tabular data.
@@ -600,7 +601,7 @@ print(f'DataFrame Index: {emp_df.index}')
 print(f'DataFrame DataType: \n{emp_df.dtypes}')
 
 # 8. Run df.info().
-print(f'DataFrame Info: \n{emp_df.info()}')
+emp_df.info()
 
 # 9. Run df.describe().
 print(f'DataFrame Details: \n{emp_df.describe()}')
