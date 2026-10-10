@@ -104,28 +104,25 @@ df = pd.DataFrame({
 
 # Removing missing values with dropna()
 # Sometimes removing rows is appropriate.
+
 # For example, if a required field is missing and the record cannot be used for a specific analysis.
 # Remove rows containing any missing value
-
 # clean_df = df.dropna()
-
 # With our example, only Amit, Priya, and Vikram remain because Rahul and Sneha each have at least one missing field.
 # By default, dropna() removes rows containing one or more missing values.
+
 # Remove rows only when a particular column is missing
-
 # clean_df = df.dropna(subset=["salary"])
-
 # This removes Rahul because his salary is missing. Sneha remains, even though her experience is missing.
+
 # Remove rows when all values are missing
-
 # clean_df = df.dropna(how="all")
-
 # This removes a row only when every value in that row is missing.
+
 # Remove columns containing missing values
-
 # clean_df = df.dropna(axis=1)
-
 # This removes every column that contains at least one missing value.
+
 # Use caution: you could lose useful columns just because a few values are absent.
 
 # Does dropna() modify the original DataFrame?
@@ -283,5 +280,63 @@ df.isna().any()
 # clean_df = df.dropna(subset=['salary', 'experience'])
 
 # 4. Explain the difference between dropna() and dropna(subset=["salary"]).
+# dropna() removes rows containing any missing value By default, dropna() removes rows containing one or more missing values
+# where as dropna(subset=['salary']) removes rows in which the salary column has missing value.
+
 # For question 3, remember that subset with how="all" means all specified columns must be missing.
 
+# Q3 — fillna()
+# Starting from the original DataFrame:
+# 1. Fill missing departments with "Unknown".
+df['department'] = df['department'].fillna('unknown')
+
+# 2. Fill missing salaries with the median salary.
+median_salary = df['salary'].median()
+df['salary'] = df['salary'].fillna(median_salary)
+
+# 3. Fill missing experience with the mean experience.
+mean_experience = df['experience'].mean()
+df['experience'] = df['experience'].fillna(mean_experience)
+
+# 4. Store the cleaned result in a new DataFrame called filled_df, keeping df unchanged.
+filled_df = df.loc[:,['employee', 'department', 'salary', 'experience']]
+# print(filled_df)
+
+# Q4 — Boolean filtering
+# Using the original DataFrame:
+# 1. Return employees with missing salaries.
+emp_with_missing_salaries = df.loc[df['salary'].isna(), :]
+
+# 2. Return employees with known salaries.
+emp_without_missing_salaries = df.loc[df['salary'].notna(), :]
+
+# 3. Return employees whose known salaries exceed ₹80,000.
+salary_greater_than_80k = df.loc[df['salary'] > 80000, :]
+
+# 4. Return employees whose department is missing.
+emp_with_missing_dept = df.loc[df['department'].isna(), :]
+
+# Q5 — Forward and backward fill
+# Create a small Series:
+s = pd.Series(["IT", None, "HR", None, "Finance"])
+
+# 1. Apply forward fill.
+ff = s.ffill()
+print(ff)
+
+# 2. Apply backward fill.
+bf = s.bfill()
+print(bf)
+
+# 3. Explain why forward-filling an employee's department could produce incorrect business data.
+
+# Q6 — Mini analyst challenge
+# Starting from the original DataFrame, create analysis_df that:
+# - Preserves all six employees.
+# - Replaces missing departments with "Unknown".
+# - Adds a Boolean column called salary_missing.
+# - Adds a numeric column called salary_filled using the median of the observed salaries.
+# - Preserves the original salary column, including its missing values.
+# This tests whether you can clean data while retaining information about the original data quality.
+
+# I tried answering but unable to answer.
