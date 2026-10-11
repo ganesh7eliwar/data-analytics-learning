@@ -271,13 +271,15 @@ df.isna().any()
 
 # Q2 — dropna()
 # 1. Remove rows containing any missing value and store the result in clean_df.
-# clean_df = df.dropna()
+clean_df = df.copy()
+# clean_df = clean_df.dropna()
 
 # 2. Remove only rows with missing salaries.
-# clean_df = df.dropna(subset=['salary'])
+clean_df = clean_df.dropna(subset=['salary'])
 
 # 3. Remove rows where both salary and experience are missing.
-# clean_df = df.dropna(subset=['salary', 'experience'])
+clean_df = clean_df.dropna(subset=['salary', 'experience'], how='all')
+print(f'Cleaned DataFrame: \n{clean_df}')
 
 # 4. Explain the difference between dropna() and dropna(subset=["salary"]).
 # dropna() removes rows containing any missing value By default, dropna() removes rows containing one or more missing values
@@ -288,33 +290,38 @@ df.isna().any()
 # Q3 — fillna()
 # Starting from the original DataFrame:
 # 1. Fill missing departments with "Unknown".
-df['department'] = df['department'].fillna('unknown')
+filled = df.copy()
+filled['department'] = filled['department'].fillna('Unknown')
 
 # 2. Fill missing salaries with the median salary.
-median_salary = df['salary'].median()
-df['salary'] = df['salary'].fillna(median_salary)
+median_salary = filled['salary'].median()
+filled['salary'] = filled['salary'].fillna(median_salary)
 
 # 3. Fill missing experience with the mean experience.
-mean_experience = df['experience'].mean()
-df['experience'] = df['experience'].fillna(mean_experience)
+mean_experience = filled['experience'].mean()
+filled['experience'] = filled['experience'].fillna(mean_experience)
 
 # 4. Store the cleaned result in a new DataFrame called filled_df, keeping df unchanged.
-filled_df = df.loc[:,['employee', 'department', 'salary', 'experience']]
-# print(filled_df)
+filled_df = filled.loc[:,['employee', 'department', 'salary', 'experience']]
+print(f'Filled DataFrame: \n{filled_df}')
 
 # Q4 — Boolean filtering
 # Using the original DataFrame:
 # 1. Return employees with missing salaries.
 emp_with_missing_salaries = df.loc[df['salary'].isna(), :]
+print(f'Employees With Missing Salaries: \n{emp_with_missing_salaries}')
 
 # 2. Return employees with known salaries.
 emp_without_missing_salaries = df.loc[df['salary'].notna(), :]
+print(f'Employees Without Missing Salaries: \n{emp_without_missing_salaries}')
 
 # 3. Return employees whose known salaries exceed ₹80,000.
 salary_greater_than_80k = df.loc[df['salary'] > 80000, :]
+print(f'Salary Greater Than 80000: \n{salary_greater_than_80k}')
 
 # 4. Return employees whose department is missing.
 emp_with_missing_dept = df.loc[df['department'].isna(), :]
+print(f'Employees With Missing Department: \n{emp_with_missing_dept}')
 
 # Q5 — Forward and backward fill
 # Create a small Series:
@@ -322,21 +329,32 @@ s = pd.Series(["IT", None, "HR", None, "Finance"])
 
 # 1. Apply forward fill.
 ff = s.ffill()
-print(ff)
+# print(ff)
 
 # 2. Apply backward fill.
 bf = s.bfill()
-print(bf)
+# print(bf)
 
 # 3. Explain why forward-filling an employee's department could produce incorrect business data.
 
 # Q6 — Mini analyst challenge
 # Starting from the original DataFrame, create analysis_df that:
 # - Preserves all six employees.
-# - Replaces missing departments with "Unknown".
-# - Adds a Boolean column called salary_missing.
-# - Adds a numeric column called salary_filled using the median of the observed salaries.
-# - Preserves the original salary column, including its missing values.
-# This tests whether you can clean data while retaining information about the original data quality.
+analysis_df = df.copy()
 
-# I tried answering but unable to answer.
+# - Replaces missing departments with "Unknown".
+analysis_df['department'] = analysis_df['department'].fillna('Unknown')
+
+# - Adds a Boolean column called salary_missing.
+analysis_df['salary_missing'] = analysis_df['salary'].isna()
+
+# - Adds a numeric column called salary_filled using the median of the observed salaries.
+median_salary = analysis_df['salary'].median()
+analysis_df['salary_filled'] = analysis_df['salary'].fillna(median_salary)
+
+# - Preserves the original salary column, including its missing values.
+print(f'Expected Dataframe: \n{analysis_df}')
+print(f'DataFrame Shape: \n{analysis_df.shape}')
+print(f'DataFrame Columns: \n{analysis_df.columns}')
+
+# This tests whether you can clean data while retaining information about the original data quality.
