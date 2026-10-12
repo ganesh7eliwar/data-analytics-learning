@@ -142,11 +142,15 @@ number_of_rows = sales.groupby('department').agg(
 # print(number_of_rows)
 
 department_name = sales.groupby("department").size()
-print(department_name)
+# print(department_name)
+
+# Important interview nuance:
+# .count() counts non-missing values in the selected column.
+# If you need to count every row in each group, use:
 
 # Q4. Calculate total salary and average salary for each department in one operation.
 emp_details = sales.groupby('department').agg(
   total_salary=('salary', 'sum'),
   average_salary=('salary', 'mean')
 )
-# print(emp_details)
+print(emp_details)
