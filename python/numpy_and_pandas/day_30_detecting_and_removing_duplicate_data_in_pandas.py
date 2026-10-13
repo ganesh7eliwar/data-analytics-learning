@@ -187,20 +187,20 @@ sales = pd.DataFrame({
 # Q1. (2 marks)
 # What is the output of sales.duplicated()? Write all five Boolean values in order.
 
-print(f'Output: \n{sales.duplicated()}')
+print(f"Output: \n{sales.duplicated()}")
 
 # Q2. (2 marks)
 # Write code to count the number of fully duplicated rows in sales.
 
-print(f'Duplicate Count: \n{sales.duplicated().sum()}')
+print(f"Duplicate Count: \n{sales.duplicated().sum()}")
 
 # Q3. (2 marks)
 # Write code to identify duplicate order_id values only, using duplicated(). Do not remove any rows.
 
-print(f'Duplicates in Order ID: \n{sales.duplicated(subset='order_id')}')
+print(f"Duplicates in Order ID: \n{sales.duplicated(subset='order_id')}")
 
 # Q4. (2 marks)
 # Write code to remove duplicate order_id values while keeping the last occurrence.
 
-drop_duplicates = sales.drop_duplicates(keep='last')
-print(drop_duplicates)
+remove_duplicates = sales.drop_duplicates(keep='last')
+print(remove_duplicates)
