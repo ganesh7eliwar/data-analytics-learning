@@ -171,19 +171,19 @@ sales = pd.DataFrame({
 # Write code to convert all values in the customer column to lowercase. Show the expected output.
 
 sales['customer'] = sales['customer'].str.lower()
-# print(f"Output: \n{sales}")
+print(f"Output: \n{sales}")
 
 # Q2. (2 marks)
 # Write code to remove leading and trailing spaces from the city column and save the result back to that column.
 
 sales['city'] = sales['city'].str.strip()
-# print(f"Output: \n{sales}")
+print(f"Output: \n{sales}")
 
 # Q3. (2 marks)
 # Write code to replace "-" with " " in the category column. Show the expected output.
 
 sales['category'] = sales['category'].str.replace("-", " ")
-# print(f'Output: \n{sales}')
+print(f'Output: \n{sales}')
 
 # Q4. (2 marks)
 # Write code to select rows where city contains "PUNE".
