@@ -30,7 +30,6 @@ My goal is to build strong, practical foundations in data analysis by learning c
 data-analytics-learning/
 │
 ├── README.md
-├── LICENSE
 │
 ├── base_python/
 │   ├── basics/
@@ -43,7 +42,7 @@ data-analytics-learning/
 ├── numpy_and_pandas_udemy/
 │   └── NumPy and Pandas course exercises
 │
-├── power_bi_projects/
+├── power_bi/
 │   ├── adventure_works_project/
 │   └── nicolai_schulers_course/
 │
