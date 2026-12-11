@@ -1,34 +1,32 @@
-# Data Analytics Learning Repository
+# 📊 Data Analytics Learning Repository
 
-A structured collection of my **Data Analytics learning materials, technical exercises, course notes, and hands-on practice**.
+Welcome to my **Data Analytics Learning Repository**! This repository documents my ongoing learning journey through structured study, hands-on exercises, course practice, and technical experimentation.
 
-This repository documents my continuous learning journey as I develop practical skills in SQL, Python, Excel, Power BI, and Statistics.
+My goal is to build strong, practical foundations in data analysis by learning concepts, applying them to datasets, and consistently improving my technical skills.
 
-The objective is to strengthen my technical foundations through consistent practice, problem-solving, and working with data.
-
-## 👤 Author
+## 👤 About the Author
 
 **Ganesh Sateliwar**
 
 - GitHub: [@ganesh7eliwar](https://github.com/ganesh7eliwar)
 - Repository: [data-analytics-learning](https://github.com/ganesh7eliwar/data-analytics-learning)
 
-## 🛠️ Skills & Technologies
+## 🧰 Skills & Technologies
 
-| Category | Technologies |
+| Area | Tools and Topics |
 |---|---|
-| Database & SQL | SQL Server, Oracle SQL |
-| Programming | Python |
-| Python Libraries | NumPy, Pandas |
-| Spreadsheet Analysis | Microsoft Excel |
-| Business Intelligence | Power BI |
-| Data Visualization | Matplotlib, Seaborn |
-| Statistics | Descriptive Statistics, Sampling, Correlation, Outlier Analysis |
-| Version Control | Git, GitHub |
+| 🗄️ Databases & SQL | SQL Server, Oracle SQL, joins, subqueries, CTEs, window functions |
+| 🐍 Programming | Python |
+| 🧮 Python Libraries | NumPy, Pandas |
+| 📑 Spreadsheet Analysis | Microsoft Excel |
+| 📊 Business Intelligence | Power BI |
+| 📈 Data Visualization | Matplotlib, Seaborn |
+| 📐 Statistics | Descriptive statistics, sampling, correlation, outlier analysis |
+| 🌿 Version Control | Git, GitHub |
 
-## 📂 Repository Structure
+## 🗂️ Repository Structure
 
-```text
+\`\`\`text
 data-analytics-learning/
 │
 ├── README.md
@@ -46,7 +44,8 @@ data-analytics-learning/
 │   └── NumPy and Pandas course exercises
 │
 ├── power_bi_projects/
-│   └── Power BI learning and course practice materials
+│   ├── adventure_works_project/
+│   └── nicolai_schulers_course/
 │
 ├── python_fundamentals_udemy/
 │   └── basics/
@@ -59,16 +58,15 @@ data-analytics-learning/
     ├── data_visualization/
     ├── descriptive_statistics/
     └── sampling/
-```
+\`\`\`
 
 ## 📚 Learning Progress
 
-### 1. SQL
+### 🗄️ 1. SQL
 
-- SQL fundamentals: SELECT, WHERE, ORDER BY, DISTINCT
-- Filtering and conditional operators
-- Aggregate functions
-- GROUP BY and HAVING
+- SQL fundamentals: `SELECT`, `WHERE`, `ORDER BY`, and `DISTINCT`
+- Filtering, logical operators, and pattern matching
+- Aggregate functions, `GROUP BY`, and `HAVING`
 - String, numeric, and date functions
 - NULL handling
 - Joins and subqueries
@@ -79,7 +77,7 @@ data-analytics-learning/
 - Transactions
 - DDL, DML, and constraints
 
-### 2. Python
+### 🐍 2. Python Fundamentals
 
 - Variables, data types, and operators
 - Conditional statements and loops
@@ -88,30 +86,29 @@ data-analytics-learning/
 - List and dictionary comprehensions
 - Functions and variable scope
 - Exception handling
-- File handling
-- CSV operations
+- File handling and CSV operations
 
-### 3. NumPy and Pandas
+### 🧮 3. NumPy & Pandas
 
 - NumPy arrays and array operations
 - Array indexing, slicing, and reshaping
 - Pandas Series and DataFrames
-- Data selection using loc and iloc
+- Data selection using `loc` and `iloc`
 - Adding, modifying, and dropping columns
 - Handling missing values and duplicates
 - Data cleaning and type conversion
 - GroupBy and aggregation
 - Merge and concat operations
 - String and date/time operations
-- Transform, apply, map, and replace
+- `transform()`, `apply()`, `map()`, and `replace()`
 
-### 4. Microsoft Excel
+### 📑 4. Microsoft Excel
 
 - Excel formulas and functions
 - Spreadsheet analysis
-- Practical workbook exercises
+- Practical workbook and homework exercises
 
-### 5. Power BI
+### 📊 5. Power BI
 
 - Power BI Desktop fundamentals
 - Data preparation and transformation
@@ -119,47 +116,39 @@ data-analytics-learning/
 - Data visualization
 - Course-based learning and practice materials
 
-### 6. Statistics
+### 📐 6. Statistics
 
 - Descriptive statistics
 - Mean, median, and mode
 - Variance and standard deviation
 - Coefficient of variation
 - Skewness and correlation
-- Outlier detection using IQR
+- Outlier detection using the IQR method
 - Sampling concepts
 - Data cleaning and visualization exercises
 
 ## 🎯 Learning Approach
 
-My learning approach emphasizes practical understanding and consistent implementation.
+I focus on learning concepts and applying them through regular practice:
 
-- Understand concepts before applying them.
-- Practice SQL queries and Python programming regularly.
-- Work with datasets to understand data manipulation and analysis.
+- Understand the underlying concepts before applying them.
+- Practice SQL queries and Python programming consistently.
+- Work with datasets to explore data manipulation and analysis.
 - Apply data cleaning and transformation techniques.
-- Strengthen analytical thinking and problem-solving skills.
-- Maintain organized learning materials.
-- Use Git and GitHub to track changes and document progress.
+- Strengthen analytical thinking and problem-solving.
+- Keep learning materials organized and documented.
+- Use Git and GitHub to track changes and maintain this learning repository.
 
-## 📈 Current Focus
+## 🚀 Current Focus
 
-Continuously strengthening my analytical and technical foundations through:
+I am continuing to strengthen my analytical and technical foundations, with particular attention to:
 
 - SQL problem-solving and interview preparation.
-- Python programming and data manipulation using Pandas and NumPy.
+- Python programming and data manipulation with Pandas and NumPy.
 - Excel formulas and analytical techniques.
 - Power BI reporting and visualization.
 - Statistical concepts and their practical applications.
 
-## 📄 License
-
-This repository is licensed under the **MIT License**.
-
-The MIT License applies to original code and materials authored by me, subject to the terms in the [LICENSE](LICENSE) file.
-
-Third-party materials, including course content, certificates, datasets, and other resources, remain subject to their respective owners' licenses and usage terms. The MIT License does not grant additional rights to those materials.
-
 ---
 
-**Note:** This repository is a work in progress. I will continue updating it as I learn new concepts, complete exercises, and strengthen my technical skills.
+📌 **This repository is a work in progress.** I will continue updating it as I learn new concepts, complete exercises, and strengthen my technical skills.
