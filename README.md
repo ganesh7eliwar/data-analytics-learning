@@ -26,7 +26,6 @@ My goal is to build strong, practical foundations in data analysis by learning c
 
 ## 🗂️ Repository Structure
 
-\`\`\`text
 data-analytics-learning/
 │
 ├── README.md
@@ -58,7 +57,6 @@ data-analytics-learning/
     ├── data_visualization/
     ├── descriptive_statistics/
     └── sampling/
-\`\`\`
 
 ## 📚 Learning Progress
 
